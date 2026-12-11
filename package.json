@@ -4,10 +4,10 @@
   "description": "Zero-dependency MCP stdio launcher for AxiomBaseLogic engineering apps (auto-downloads and verifies the abl CLI)",
   "type": "module",
   "bin": {
-    "abl-mcp": "./bin/abl-mcp.mjs"
+    "abl-mcp": "./scripts/abl-mcp.mjs"
   },
   "files": [
-    "bin/abl-mcp.mjs",
+    "scripts/abl-mcp.mjs",
     "README.md",
     "LICENSE"
   ],

@@ -31,8 +31,12 @@ Best for inline tabular engineering calculations (`hoek-brown`, `shallow-foundat
 
 ## 2. Local Folder Automation (PDFs, `.ax`, `.ags`, `.csv`, `.zip` on disk)
 
-### Claude Code (`/plugin` — zero manual install)
-Inside Claude Code:
+### Claude Code (`/plugin` — one command, zero manual install)
+Inside Claude Code (2.1.275+):
+```text
+/plugin install abl --marketplace axiombaselogic/abl-plugin
+```
+Or in two steps on older Claude Code versions:
 ```text
 /plugin marketplace add axiombaselogic/abl-plugin
 /plugin install abl

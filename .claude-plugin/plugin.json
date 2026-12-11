@@ -10,5 +10,12 @@
   "homepage": "https://axiombaselogic.com",
   "repository": "https://github.com/axiombaselogic/abl-plugin",
   "license": "MIT",
+  "icon": ".claude-plugin/icon.png",
+  "network": {
+    "hosts": [
+      "axiombaselogic.com",
+      "app.axiombaselogic.com"
+    ]
+  },
   "mcpServers": "./.mcp.json"
 }
