@@ -1,0 +1,15 @@
+{
+  "name": "axiombaselogic",
+  "version": "1.0.0",
+  "description": "AxiomBaseLogic geotechnical, tunneling, and structural engineering MCP connector and workflow skills.",
+  "author": {
+    "name": "AxiomBaseLogic",
+    "email": "contact@axiombaselogic.com",
+    "url": "https://axiombaselogic.com"
+  },
+  "homepage": "https://axiombaselogic.com",
+  "repository": "https://github.com/axiombaselogic/abl-plugin",
+  "license": "MIT",
+  "icon": ".claude-plugin/icon.png",
+  "mcpServers": "./.mcp.json"
+}

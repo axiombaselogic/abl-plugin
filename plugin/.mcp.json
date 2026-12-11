@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "axiombaselogic": {
+      "type": "http",
+      "url": "https://app.axiombaselogic.com/mcp"
+    }
+  }
+}
