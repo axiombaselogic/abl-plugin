@@ -1,0 +1,34 @@
+{
+  "name": "@axiombaselogic/mcp",
+  "version": "0.9.1",
+  "description": "Zero-dependency MCP stdio launcher for AxiomBaseLogic engineering apps (auto-downloads and verifies the abl CLI)",
+  "type": "module",
+  "bin": {
+    "abl-mcp": "./bin/abl-mcp.mjs"
+  },
+  "files": [
+    "bin/abl-mcp.mjs",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "axiombaselogic",
+    "geotechnical",
+    "engineering",
+    "borehole",
+    "claude-code",
+    "codex",
+    "cursor"
+  ],
+  "homepage": "https://axiombaselogic.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/axiombaselogic/abl-plugin.git"
+  },
+  "license": "MIT"
+}

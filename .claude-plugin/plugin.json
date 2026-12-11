@@ -1,0 +1,14 @@
+{
+  "name": "abl",
+  "version": "0.9.1",
+  "description": "AxiomBaseLogic engineering MCP server (local folder automation, deterministic borehole PDF -> .ax -> Borehole EDA pipeline, and engineering calculations).",
+  "author": {
+    "name": "AxiomBaseLogic",
+    "email": "contact@axiombaselogic.com",
+    "url": "https://axiombaselogic.com"
+  },
+  "homepage": "https://axiombaselogic.com",
+  "repository": "https://github.com/axiombaselogic/abl-plugin",
+  "license": "MIT",
+  "mcpServers": "./.mcp.json"
+}

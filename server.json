@@ -1,0 +1,28 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.axiombaselogic/abl",
+  "title": "AxiomBaseLogic",
+  "description": "Geotechnical, tunneling, and structural engineering calculations, borehole log PDF extraction, AGS/CPT processing, and plotting.",
+  "websiteUrl": "https://axiombaselogic.com",
+  "repository": {
+    "url": "https://github.com/axiombaselogic/abl-plugin",
+    "source": "github"
+  },
+  "version": "0.9.1",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://app.axiombaselogic.com/mcp"
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@axiombaselogic/mcp",
+      "version": "0.9.1",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

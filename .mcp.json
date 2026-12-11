@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "abl": {
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/bin/abl-mcp.mjs"]
+    }
+  }
+}

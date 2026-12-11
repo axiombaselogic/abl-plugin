@@ -1,0 +1,19 @@
+{
+  "name": "axiombaselogic",
+  "owner": {
+    "name": "AxiomBaseLogic",
+    "email": "contact@axiombaselogic.com"
+  },
+  "metadata": {
+    "description": "Official AxiomBaseLogic MCP plugin and engineering workflow skills for Claude Code and compatible agents.",
+    "version": "0.9.1"
+  },
+  "plugins": [
+    {
+      "name": "abl",
+      "source": "./",
+      "description": "Run AxiomBaseLogic geotechnical, tunneling, and structural engineering apps on local project files directly from your AI agent.",
+      "version": "0.9.1"
+    }
+  ]
+}
