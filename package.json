@@ -1,6 +1,7 @@
 {
   "name": "@axiombaselogic/mcp",
-  "version": "0.9.1",
+  "mcpName": "com.axiombaselogic/abl",
+  "version": "1.0.1",
   "description": "Zero-dependency MCP stdio launcher for AxiomBaseLogic engineering apps (auto-downloads and verifies the abl CLI)",
   "type": "module",
   "bin": {
