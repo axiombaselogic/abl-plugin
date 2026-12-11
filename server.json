@@ -1,6 +1,6 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.axiombaselogic/abl",
+  "name": "com.axiombaselogic/abl",
   "title": "AxiomBaseLogic",
   "description": "Geotechnical, tunneling, and structural engineering calculations, borehole log analysis, and plots.",
   "websiteUrl": "https://axiombaselogic.com",
