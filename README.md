@@ -1,80 +1,187 @@
-# AxiomBaseLogic MCP Plugin (`abl`)
+# AxiomBaseLogic MCP Server & Engineering CLI (`abl`)
 
-Connect **Claude Code**, **OpenAI Codex CLI**, **Cursor**, **Antigravity**, **Windsurf**, **VS Code Copilot**, **Claude Desktop**, **ChatGPT Web Connectors**, **Claude.ai Web**, and **Grok** directly to your [AxiomBaseLogic](https://axiombaselogic.com) engineering apps.
+Connect **Claude.ai**, **Claude Code**, **OpenAI ChatGPT Connectors**, **OpenAI Codex CLI**, **Cursor**, **VS Code Copilot**, **Windsurf**, **Claude Desktop**, **Antigravity**, and **Grok** directly to [AxiomBaseLogic](https://axiombaselogic.com) — an auditable geotechnical, tunneling, and structural engineering computation platform.
+
+- **Website:** https://axiombaselogic.com
+- **Web App:** https://app.axiombaselogic.com
+- **Remote MCP Endpoint (Streamable HTTP + OAuth 2.1):** `https://app.axiombaselogic.com/mcp`
+- **Official MCP Registry ID:** [`com.axiombaselogic/abl`](https://registry.modelcontextprotocol.io/v0/servers?search=axiombaselogic)
+- **AI-Readable Technical Index:** https://axiombaselogic.com/llms.txt
 
 ---
 
-## 1. Web & Zero-Install Remote MCP (ChatGPT, Claude.ai, Grok, Claude Code, Codex, Cursor, Antigravity)
+## Supported Engineering Workflows & Applications
 
-Use the hosted Streamable HTTP MCP endpoint with OAuth 2.1 browser login:
+AxiomBaseLogic executes deterministic, standard-compliant engineering calculations on the server so AI assistants validate schemas, pass structured inputs, and interpret verified outputs rather than guessing formulas.
+
+| Application | Slug | Scope & Engineering Standards | Landing Page |
+| :--- | :--- | :--- | :--- |
+| **Shallow Foundation** | `shallow-foundation` | Bearing capacity, sliding, overturning, eccentricity, and settlement checks to Eurocode 7 (EN 1997-1), Vesic, Meyerhof, Hansen, and Brinch Hansen. | [axiombaselogic.com/shallow-foundation](https://axiombaselogic.com/shallow-foundation/) |
+| **Liquefaction Analysis** | `liquefaction-analysis` | Cyclic stress ratio (CSR), cyclic resistance ratio (CRR), factor of safety, and post-liquefaction settlement (Idriss & Boulanger 2008/2014; NCEER/Youd et al. 2001) for SPT and CPT data. | [axiombaselogic.com/liquefaction](https://axiombaselogic.com/liquefaction/) |
+| **Borehole EDA** | `borehole-eda` | Multi-borehole exploratory data analysis for `.ax` and AGS4 (`.ags`) logs: stratigraphy, TCR/SCR/RQD core recovery, RMR/Q/GSI rock mass indices, geospatial EPSG projection, and statistical summaries. | [axiombaselogic.com/borehole-eda](https://axiombaselogic.com/borehole-eda/) |
+| **CPT Processor** | `cpt-processor` | Cone Penetration Test (`.gef`, `.ags`, `.csv`) interpretation, Robertson Soil Behavior Type (SBTn), pore pressure normalization, and derived soil parameters. | [axiombaselogic.com/cpt-processor](https://axiombaselogic.com/cpt-processor/) |
+| **AGS Parser** | `ags-parser` | Automated AGS4 geotechnical data validation, group parsing, table extraction, and QA/QC checks. | [axiombaselogic.com/ags-parser](https://axiombaselogic.com/ags-parser/) |
+| **Data Mapper** | `data-mapper` | Automated column mapping, cleaning, unit normalization, and schema harmonization for geotechnical and civil engineering datasets. | [axiombaselogic.com/data-mapper](https://axiombaselogic.com/data-mapper/) |
+| **Plotter** | `plotter` | Publication-grade engineering figures (depth profiles, scatter, histograms, box plots, multi-panel SVG/PNG charts) from CSV or JSON payloads. | [axiombaselogic.com/plotter](https://axiombaselogic.com/plotter/) |
+| **Hoek–Brown** | `hoek-brown` | Generalized Hoek–Brown rock mass strength criterion, equivalent Mohr–Coulomb parameters (`c'`, `φ'`), rock mass deformation modulus, and tunnel/slope failure envelopes. | [app.axiombaselogic.com](https://app.axiombaselogic.com) |
+| **Precast Tunnel Lining** | `sgs-pc-lining` | Segmental precast concrete tunnel lining structural checks, M–N interaction diagrams, joint checks, and ring utilization ratios. | [app.axiombaselogic.com](https://app.axiombaselogic.com) |
+| **Mark It Up** | `mark-it-up` | Document and coordinate-aligned borehole log PDF extraction (`mode: "borehole"`) producing structured column tracks (`borehole_tracks.json`) for deterministic `.ax` generation. | [app.axiombaselogic.com](https://app.axiombaselogic.com) |
+
+---
+
+## 1. Zero-Install Remote MCP (Web & Cloud Clients)
+
+Use the hosted Streamable HTTP MCP server with OAuth 2.1 (PKCE `S256` + RFC 7591 Dynamic Client Registration):
 
 ```text
 https://app.axiombaselogic.com/mcp
 ```
 
-- **Claude.ai (Web & Mobile):** Settings → Connectors → Add custom connector → paste `https://app.axiombaselogic.com/mcp` → click **Connect**.
-- **ChatGPT (Web Connectors / Developer Mode):** Settings → Connectors → New MCP Connector → URL `https://app.axiombaselogic.com/mcp` → sign in with AxiomBaseLogic.
+- **Claude.ai (Web, Desktop & Mobile):** Available directly in the official **Claude Directory** (search **AxiomBaseLogic**), or add manually via Settings → Connectors → Add custom connector → `https://app.axiombaselogic.com/mcp`.
+- **ChatGPT (Web Connectors / Developer Mode):** Settings → Connectors → New MCP Connector → URL `https://app.axiombaselogic.com/mcp` → sign in with your AxiomBaseLogic account.
 - **Claude Code (remote OAuth):**
   ```bash
   claude mcp add --transport http abl https://app.axiombaselogic.com/mcp
   ```
-  Then type `/mcp` inside Claude Code → **Authenticate**.
+  Then run `/mcp` inside Claude Code → **Authenticate**.
 - **OpenAI Codex CLI (remote OAuth):**
   ```bash
   codex mcp add abl --url https://app.axiombaselogic.com/mcp
   ```
-- **Cursor / Antigravity / Grok / generic HTTP MCP clients:** Add `https://app.axiombaselogic.com/mcp` (Streamable HTTP + OAuth 2.1).
+- **Cursor / VS Code Copilot / Antigravity / Grok:** Add remote Streamable HTTP server `https://app.axiombaselogic.com/mcp` (or use the one-click Cursor / VS Code links on [axiombaselogic.com](https://axiombaselogic.com)).
 
-Best for inline tabular engineering calculations (`hoek-brown`, `shallow-foundation`, `sgs-pc-lining`, `liquefaction-analysis`, `plotter`) and files saved in your cloud **AxiomBaseLogic Projects**.
+Best for inline tabular engineering calculations (`hoek-brown`, `shallow-foundation`, `sgs-pc-lining`, `liquefaction-analysis`, `plotter`), `.ax` validation, and files stored in your company's cloud **AxiomBaseLogic Projects**.
 
 ---
 
-## 2. Local Folder Automation (PDFs, `.ax`, `.ags`, `.csv`, `.zip` on disk)
+## 2. Local Folder Automation (`abl` CLI)
 
-### Claude Code (`/plugin` — one command, zero manual install)
-Inside Claude Code (2.1.275+):
-```text
-/plugin install abl --marketplace axiombaselogic/abl-plugin
-```
-Or in two steps on older Claude Code versions:
-```text
-/plugin marketplace add axiombaselogic/abl-plugin
-/plugin install abl
-```
-The bundled launcher automatically downloads and SHA-256-verifies the `abl` binary on first run. If you haven't signed in yet, just ask Claude to *"sign in to AxiomBaseLogic"* (`login` tool).
+For engineering teams working directly on local directories of PDF borehole logs, `.ax`, `.ags`, `.gef`, `.csv`, and `.zip` files, install the zero-dependency static Go CLI (`abl`) and wire it into every detected AI coding agent on your machine:
 
-### Native CLI Auto-Installer (All Local Agents)
+### macOS / Linux
 ```bash
-# Mac / Linux
 curl -fsSL https://axiombaselogic.com/install.sh | sh
 abl login
 abl mcp install
 ```
+
+### Windows (PowerShell)
 ```powershell
-# Windows (PowerShell)
 irm https://axiombaselogic.com/install.ps1 | iex
 abl login
 abl mcp install
 ```
 
-Supports **Claude Code**, **OpenAI Codex CLI**, **Claude Desktop**, **Cursor**, **Windsurf**, **VS Code Copilot**, **Gemini CLI**, and **Antigravity**.
+`abl mcp install` automatically detects and configures **Claude Code**, **OpenAI Codex CLI**, **Cursor**, **VS Code Copilot**, **Windsurf**, **Claude Desktop**, **Gemini CLI**, and **Antigravity**.
 
-### Via `npx` (Cursor, VS Code, Windsurf, Claude Desktop, Antigravity)
+### Claude Code Marketplace Plugin
+Inside Claude Code:
+```text
+/plugin marketplace add axiombaselogic/abl-plugin
+/plugin install abl
+```
+The launcher automatically downloads and SHA-256-verifies the `abl` binary on first run. If you have not signed in yet, ask Claude to *"sign in to AxiomBaseLogic"* (`login` tool).
+
+---
+
+## MCP Tools Reference
+
+| Tool | Mode | Description |
+| :--- | :--- | :--- |
+| `status` | Read-only | Show signed-in AxiomBaseLogic account, company, entitled app count, and cloud project count. |
+| `list_apps` | Read-only | List all entitled engineering apps with slug, title, kind (`table`, `plots`, or `files`), and accepted file types. |
+| `get_app_schema` | Read-only | Fetch exact input columns, units, defaults, options, and JSON/CSV examples for any entitled app. |
+| `list_projects` | Read-only | List saved AxiomBaseLogic cloud Projects belonging to your company. |
+| `list_project_files` | Read-only | List items and uploaded files in a specific AxiomBaseLogic Project. |
+| `validate_ax` | Read-only | Validate one or more `.ax` borehole files (monotonic depths, EPSG CRS safety, cross-file schema consistency) before running Borehole EDA. |
+| `run_table_app` | Compute | Execute tabular or plotting apps (`hoek-brown`, `shallow-foundation`, `sgs-pc-lining`, `liquefaction-analysis`, `plotter`) on JSON or CSV inputs. |
+| `run_file_app` | Compute | Execute file-processing apps (`borehole-eda`, `mark-it-up`, `ags-parser`, `cpt-processor`, `data-mapper`) on Project files and/or inline files. |
+| `login` *(local `abl` only)* | Auth | Open browser OAuth login to authenticate the local CLI without leaving the agent session. |
+
+---
+
+## Example Workflows (Inputs & Outputs)
+
+### 1. Generalized Hoek–Brown Rock Mass Calculation
+
+**Prompt:**
+> *"List my AxiomBaseLogic apps, inspect the `hoek-brown` schema, and run a tunnel case with gamma = 22 kN/m³, GSI = 27.5, UCS = 3.4 MPa, mi = 10, D = 0, sigma_v = 0.56 MPa."*
+
+**Tool Call (`run_table_app`):**
 ```json
 {
-  "mcpServers": {
-    "abl": {
-      "command": "npx",
-      "args": ["-y", "@axiombaselogic/mcp"]
-    }
+  "app": "hoek-brown",
+  "payload": {
+    "cases": [
+      {
+        "name": "Tunnel Case 1",
+        "gamma": 22.0,
+        "GSI": 27.5,
+        "ucs": 3.4,
+        "mi": 10.0,
+        "D": 0.0,
+        "sigma_v": 0.56
+      }
+    ]
   }
 }
 ```
 
-## Security
-- Credentials never appear in agent config files or model tool outputs.
-- Remote OAuth 2.1 tokens and local `abl login` keys are individual revocable keys under **Account → API keys**, subject to your company's network IP rules, app entitlements, and plan limits.
-- This repository contains only the public plugin manifests, workflow skills, and thin launcher that fetches verified public `abl` binaries from `https://axiombaselogic.com/abl/`.
+**Structured Output (excerpt):**
+```json
+{
+  "app": "hoek-brown",
+  "summary": {
+    "cases_computed": 1
+  },
+  "results": [
+    {
+      "name": "Tunnel Case 1",
+      "mb": 0.7518,
+      "s": 0.000315,
+      "a": 0.5266,
+      "c_prime_MPa": 0.132,
+      "phi_prime_deg": 24.8,
+      "sigma_cm_MPa": 0.417,
+      "E_rm_MPa": 498.6
+    }
+  ]
+}
+```
+
+### 2. Borehole Log Validation & Multi-Borehole EDA
+
+**Prompt:**
+> *"Validate the `.ax` borehole files in my project for monotonic depths, CRS consistency, and schema alignment, then run `borehole-eda` and summarize lithology, RQD, RMR, and GSI statistics."*
+
+1. `validate_ax` verifies `from < to` monotonic intervals, valid `EPSG:<code>` coordinate reference systems (preventing projected coordinates from being treated as WGS84 degrees), and matching section columns across boreholes.
+2. `run_file_app` (`app: "borehole-eda"`) merges the validated borehole logs and returns stratigraphic summaries, rock mass quality distributions (TCR, SCR, RQD, RMR, Q, GSI), and geospatial coordinates.
+3. For PDF borehole logs on disk, the local `abl` CLI runs `mark-it-up` in `mode: "borehole"` to extract coordinate-aligned depth tracks (`borehole_tracks.json`) and deterministically writes `.ax` files without LLM transcription of depth numbers.
+
+### 3. Shallow Foundation (Eurocode 7) & Liquefaction Checks
+
+- **Shallow Foundation:** *"Check `shallow-foundation` schema and evaluate bearing capacity, sliding, overturning, and settlement for a 2.5 m × 4.0 m pad footing at 1.5 m embedment on dense sand under Eurocode 7 DA1."*
+- **Liquefaction Analysis:** *"Inspect `liquefaction-analysis` units and run an Idriss & Boulanger (2014) SPT liquefaction check for Mw = 6.8, PGA = 0.28g, GWT = 2.0 m."*
+
+---
+
+## Security & Enterprise Governance
+
+- **No Static Secrets in Configs:** Credentials never appear in agent JSON/TOML configuration files or model tool outputs.
+- **Individual Revocable Keys:** Every OAuth 2.1 (`PKCE S256`) connection and `abl login` session mints an individual revocable key visible under **Account → API keys** in [app.axiombaselogic.com](https://app.axiombaselogic.com).
+- **Policy Enforcement:** All MCP requests enforce per-user app entitlements, company tenant isolation, company IP network allowlists, and monthly plan quotas. Request bodies are never stored in usage logs.
+- **Public Plugin Scope:** This repository contains only public plugin manifests, engineering workflow skills, and the thin launcher that downloads SHA-256-verified `abl` release binaries from `https://axiombaselogic.com/abl/`.
+
+---
+
+## Documentation & Legal
+
+- [AxiomBaseLogic Homepage](https://axiombaselogic.com)
+- [Technical Specifications](https://axiombaselogic.com/technical/)
+- [Privacy Policy](https://axiombaselogic.com/privacy/)
+- [Terms of Service](https://axiombaselogic.com/terms/)
+- [Support & Issues](https://github.com/axiombaselogic/abl-plugin/issues) · `contact@axiombaselogic.com`
 
 ## License
+
 MIT
