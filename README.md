@@ -12,7 +12,7 @@ Connect **Claude.ai**, **Claude Code**, **OpenAI ChatGPT Connectors**, **OpenAI 
 
 ## Supported Engineering Workflows & Applications
 
-AxiomBaseLogic executes deterministic, standard-compliant engineering calculations on the server so AI assistants validate schemas, pass structured inputs, and interpret verified outputs rather than guessing formulas.
+AxiomBaseLogic runs engineering calculations on the server. Check each app’s schema and method, pass structured inputs, and report the returned results with their scope and limitations.
 
 | Application | Slug | Scope & Engineering Standards | Landing Page |
 | :--- | :--- | :--- | :--- |
@@ -23,6 +23,8 @@ AxiomBaseLogic executes deterministic, standard-compliant engineering calculatio
 | **AGS Parser** | `ags-parser` | Automated AGS4 geotechnical data validation, group parsing, table extraction, and QA/QC checks. | [axiombaselogic.com/ags-parser](https://axiombaselogic.com/ags-parser/) |
 | **Data Mapper** | `data-mapper` | Automated column mapping, cleaning, unit normalization, and schema harmonization for geotechnical and civil engineering datasets. | [axiombaselogic.com/data-mapper](https://axiombaselogic.com/data-mapper/) |
 | **Plotter** | `plotter` | Publication-grade engineering figures (depth profiles, scatter, histograms, box plots, multi-panel SVG/PNG charts) from CSV or JSON payloads. | [axiombaselogic.com/plotter](https://axiombaselogic.com/plotter/) |
+| **Q-System** | `q-system` | NGI 2025 classification, preliminary support, intervals and source compatibility. | [app.axiombaselogic.com](https://app.axiombaselogic.com) |
+| **Q(TBM)** | `q-tbm` | Directional quality, machine inputs and research rate comparisons. | [app.axiombaselogic.com](https://app.axiombaselogic.com) |
 | **Hoek–Brown** | `hoek-brown` | Generalized Hoek–Brown rock mass strength criterion, equivalent Mohr–Coulomb parameters (`c'`, `φ'`), rock mass deformation modulus, and tunnel/slope failure envelopes. | [app.axiombaselogic.com](https://app.axiombaselogic.com) |
 | **Precast Tunnel Lining** | `sgs-pc-lining` | Segmental precast concrete tunnel lining structural checks, M–N interaction diagrams, joint checks, and ring utilization ratios. | [app.axiombaselogic.com](https://app.axiombaselogic.com) |
 | **Mark It Up** | `mark-it-up` | Document and coordinate-aligned borehole log PDF extraction (`mode: "borehole"`) producing structured column tracks (`borehole_tracks.json`) for deterministic `.ax` generation. | [app.axiombaselogic.com](https://app.axiombaselogic.com) |
@@ -50,7 +52,7 @@ https://app.axiombaselogic.com/mcp
   ```
 - **Cursor / VS Code Copilot / Antigravity / Grok:** Add remote Streamable HTTP server `https://app.axiombaselogic.com/mcp` (or use the one-click Cursor / VS Code links on [axiombaselogic.com](https://axiombaselogic.com)).
 
-Best for inline tabular engineering calculations (`hoek-brown`, `shallow-foundation`, `sgs-pc-lining`, `liquefaction-analysis`, `plotter`), `.ax` validation, and files stored in your company's cloud **AxiomBaseLogic Projects**.
+Best for inline tabular engineering calculations (`q-system`, `q-tbm`, `hoek-brown`, `shallow-foundation`, `sgs-pc-lining`, `liquefaction-analysis`, `plotter`), `.ax` validation, and files stored in your company's cloud **AxiomBaseLogic Projects**.
 
 ---
 
@@ -94,13 +96,31 @@ The launcher automatically downloads and SHA-256-verifies the `abl` binary on fi
 | `list_projects` | Read-only | List saved AxiomBaseLogic cloud Projects belonging to your company. |
 | `list_project_files` | Read-only | List items and uploaded files in a specific AxiomBaseLogic Project. |
 | `validate_ax` | Read-only | Validate one or more `.ax` borehole files (monotonic depths, EPSG CRS safety, cross-file schema consistency) before running Borehole EDA. |
-| `run_table_app` | Compute | Execute tabular or plotting apps (`hoek-brown`, `shallow-foundation`, `sgs-pc-lining`, `liquefaction-analysis`, `plotter`) on JSON or CSV inputs. |
+| `run_table_app` | Compute | Execute tabular or plotting apps (`q-system`, `q-tbm`, `hoek-brown`, `shallow-foundation`, `sgs-pc-lining`, `liquefaction-analysis`, `plotter`) on JSON or CSV inputs. |
 | `run_file_app` | Compute | Execute file-processing apps (`borehole-eda`, `mark-it-up`, `ags-parser`, `cpt-processor`, `data-mapper`) on Project files and/or inline files. |
 | `login` *(local `abl` only)* | Auth | Open browser OAuth login to authenticate the local CLI without leaving the agent session. |
 
 ---
 
 ## Example Workflows (Inputs & Outputs)
+
+### Q-System and Q(TBM)
+
+Use `list_apps` to confirm access and `get_app_schema` to check units and fields. The examples below are arguments for remote MCP `run_table_app`.
+
+**Q-System** uses the NGI 2025 method in this single-case example. For historical records, select `source_1_1`. Keep downhole depth separate from vertical cover. Treat chart regions as approximate and review any rating ranges before interpreting preliminary support.
+
+```json
+{"app":"q-system","payload":{"cases":[{"case_id":"BH-1","method":"ngi_2025","RQD":80,"Jn":9,"Jr":2,"Ja":1,"Jw":1,"SRF":1,"span_or_height":10,"ESR":"ESR_E"}]}}
+```
+
+**Q(TBM) is for research only.** This separate example uses conventional rock mass quality `Q_ground` for Salimi Table 4.15. Supply directional `RQDo` independently. Lowercase `q` is quartz content in percent.
+
+```json
+{"app":"q-tbm","payload":{"cases":[{"case_id":"drive-1","method":"mb_2022_table","Q_ground":0.1,"RQDo":10,"Jn":12,"Jr":1,"Ja":1,"Jw":1,"SRF":10,"gamma":27,"I50":12.56,"sigma_basis":"tm","F":15,"CLI":20,"D":5,"q":20,"sigma_theta":15,"T":720}]}}
+```
+
+For batches, add one object per case with a unique `case_id`. Check failed rows and the validation table before reporting results. Include the method, units and warnings. All three Q(TBM) methods require calibration against observed project data before using rates for planning.
 
 ### 1. Generalized Hoek–Brown Rock Mass Calculation
 
