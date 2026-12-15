@@ -26,7 +26,6 @@ AxiomBaseLogic runs engineering calculations on the server. Check each app’s s
 | **Q-System** | `q-system` | NGI 2025 classification, preliminary support, intervals and source compatibility. | [app.axiombaselogic.com](https://app.axiombaselogic.com) |
 | **Q(TBM)** | `q-tbm` | Directional quality, machine inputs and research rate comparisons. | [app.axiombaselogic.com](https://app.axiombaselogic.com) |
 | **Hoek–Brown** | `hoek-brown` | Generalized Hoek–Brown rock mass strength criterion, equivalent Mohr–Coulomb parameters (`c'`, `φ'`), rock mass deformation modulus, and tunnel/slope failure envelopes. | [app.axiombaselogic.com](https://app.axiombaselogic.com) |
-| **Precast Tunnel Lining** | `sgs-pc-lining` | Segmental precast concrete tunnel lining structural checks, M–N interaction diagrams, joint checks, and ring utilization ratios. | [app.axiombaselogic.com](https://app.axiombaselogic.com) |
 | **Mark It Up** | `mark-it-up` | Document and coordinate-aligned borehole log PDF extraction (`mode: "borehole"`) producing structured column tracks (`borehole_tracks.json`) for deterministic `.ax` generation. | [app.axiombaselogic.com](https://app.axiombaselogic.com) |
 
 ---
@@ -52,7 +51,7 @@ https://app.axiombaselogic.com/mcp
   ```
 - **Cursor / VS Code Copilot / Antigravity / Grok:** Add remote Streamable HTTP server `https://app.axiombaselogic.com/mcp` (or use the one-click Cursor / VS Code links on [axiombaselogic.com](https://axiombaselogic.com)).
 
-Best for inline tabular engineering calculations (`q-system`, `q-tbm`, `hoek-brown`, `shallow-foundation`, `sgs-pc-lining`, `liquefaction-analysis`, `plotter`), `.ax` validation, and files stored in your company's cloud **AxiomBaseLogic Projects**.
+Best for inline tabular engineering calculations (`q-system`, `q-tbm`, `hoek-brown`, `shallow-foundation`, `liquefaction-analysis`, `plotter`), `.ax` validation, and files stored in your company's cloud **AxiomBaseLogic Projects**.
 
 ---
 
@@ -96,7 +95,7 @@ The launcher automatically downloads and SHA-256-verifies the `abl` binary on fi
 | `list_projects` | Read-only | List saved AxiomBaseLogic cloud Projects belonging to your company. |
 | `list_project_files` | Read-only | List items and uploaded files in a specific AxiomBaseLogic Project. |
 | `validate_ax` | Read-only | Validate one or more `.ax` borehole files (monotonic depths, EPSG CRS safety, cross-file schema consistency) before running Borehole EDA. |
-| `run_table_app` | Compute | Execute tabular or plotting apps (`q-system`, `q-tbm`, `hoek-brown`, `shallow-foundation`, `sgs-pc-lining`, `liquefaction-analysis`, `plotter`) on JSON or CSV inputs. |
+| `run_table_app` | Compute | Execute tabular or plotting apps (`q-system`, `q-tbm`, `hoek-brown`, `shallow-foundation`, `liquefaction-analysis`, `plotter`) on JSON or CSV inputs. |
 | `run_file_app` | Compute | Execute file-processing apps (`borehole-eda`, `mark-it-up`, `ags-parser`, `cpt-processor`, `data-mapper`) on Project files and/or inline files. |
 | `login` *(local `abl` only)* | Auth | Open browser OAuth login to authenticate the local CLI without leaving the agent session. |
 

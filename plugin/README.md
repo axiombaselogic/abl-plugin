@@ -10,7 +10,7 @@ Connect Claude directly to [AxiomBaseLogic](https://axiombaselogic.com) geotechn
   - Browse saved company Projects and run file processors (`list_projects`, `list_project_files`, `run_file_app`, `validate_ax`)
 - **Engineering Skills**:
   - `borehole-eda`: Validate AX borehole files and run Borehole EDA or borehole document extraction.
-  - `engineering-calculations`: Schema-first workflow for Q-System, research-only Q(TBM), Hoek-Brown, shallow foundation, tunnel lining, liquefaction, and technical plotting.
+  - `engineering-calculations`: Schema-first workflow for Q-System, research-only Q(TBM), Hoek-Brown, shallow foundation, liquefaction, and technical plotting.
 
 ## Security & Governance
 
