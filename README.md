@@ -1,5 +1,7 @@
 # AxiomBaseLogic MCP Server & Engineering CLI (`abl`)
 
+[![M8ven Score](https://m8ven.ai/badge/mcp/axiombaselogic-abl-plugin-axp3hw?v=a26b97967abfb3b6e6c3bca99b94c76b)](https://m8ven.ai/mcp/axiombaselogic-abl-plugin-axp3hw?s=readme)
+
 Connect **Claude.ai**, **Claude Code**, **OpenAI ChatGPT Connectors**, **OpenAI Codex CLI**, **Cursor**, **VS Code Copilot**, **Windsurf**, **Claude Desktop**, **Antigravity**, and **Grok** directly to [AxiomBaseLogic](https://axiombaselogic.com) — an auditable geotechnical, tunneling, and structural engineering computation platform.
 
 - **Website:** https://axiombaselogic.com
