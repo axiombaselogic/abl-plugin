@@ -11,6 +11,11 @@ description: Run AxiomBaseLogic geotechnical, tunneling, structural, and plottin
 4. For file-based apps (`borehole-eda`, `mark-it-up`, `ags-parser`, `cpt-processor`, `data-mapper`), locate saved files with `list_projects` and `list_project_files` or provide inline files to `run_file_app`.
 5. Present a clear engineering summary with governing design checks, utilizations, units, and warnings.
 
+## Data Mapper
+
+- Options follow the app's two steps: `concat` (files one under the other) and `merge` (files whose columns are added to those rows), with `keys` (a column in both, and at most one range `{"a": "Top depth (m)", "kind": "in", "b": "from_m", "b2": "to_m"}`), `how` (`left`, `inner`, `outer`), `comb` and `drop`. Call `get_app_schema` for the exact fields.
+- A row matching several Merge rows repeats, as in pandas. If `summary.json` shows `many` rows, add a range key (the depth within From and To) rather than accepting the repeats; report `none` (no match) and `past` (a sample running past the end of its layer).
+
 ## Q-System and Q(TBM)
 
 - For `q-system`, report the edition and review rating ranges. Use `source_1_1` for original records and `ngi_2025` for the revised handbook. Keep downhole depth separate from vertical cover. Treat support chart regions as approximate.
