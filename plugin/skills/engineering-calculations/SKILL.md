@@ -14,6 +14,7 @@ description: Run AxiomBaseLogic geotechnical, tunneling, structural, and plottin
 ## Data Mapper
 
 - Options follow the app's two steps: `concat` (files one under the other) and `merge` (files whose columns are added to those rows), with `keys` (a column in both, and at most one range `{"a": "Top depth (m)", "kind": "in", "b": "from_m", "b2": "to_m"}`), `how` (`left`, `inner`, `outer`), `comb` and `drop`. Call `get_app_schema` for the exact fields.
+- Files are cleaned first, as the app's Clean tab does: dates read day first when either way fits, IDs written in several ways written one way, units typed in numbers taken off; repeated rows and text in number columns are kept. `summary.json` `clean` lists each problem with its key and choice: report them, and change one with `"clean": {"<key>": "<choice>"}` (or `"clean": false` to read the files as sent). Dates in `merged.csv` are dd/mm/yyyy.
 - A row matching several Merge rows repeats, as in pandas. If `summary.json` shows `many` rows, add a range key (the depth within From and To) rather than accepting the repeats; report `none` (no match) and `past` (a sample running past the end of its layer).
 
 ## Q-System and Q(TBM)
