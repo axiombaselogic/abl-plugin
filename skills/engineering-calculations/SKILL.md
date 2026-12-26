@@ -17,3 +17,9 @@ description: Run AxiomBaseLogic geotechnical, tunneling, structural, and plottin
 - For `q-system`, report the edition and review rating ranges. Use `source_1_1` for original records and `ngi_2025` for the revised handbook. Keep downhole depth separate from vertical cover. Treat support chart regions as approximate.
 - For `q-tbm`, label every rate comparison as research only. Obtain directional `RQDo` separately. Keep quartz percentage `q` distinct from rock quality. Use conventional `Q_ground` only with `mb_2022_table`. Never infer it from directional Qo. State that rates need calibration against observed project data.
 - Use a unique `case_id` for each batch row. Check failed rows and the validation table, and include the selected method and units in summaries.
+
+## Rock Kinematic Analysis
+
+- For `rock-kinematic-analysis`, state clearly that results reflect geometric kinematic feasibility only and not a limit-equilibrium Factor of Safety (FoS).
+- Report slope dip/dip direction, friction angle, lateral limits (`Lp`, `Lt`), projection (`equal_angle` or `equal_area`), and critical counts/percentages separately for planar (within `±Lp` vs no-limits), flexural toppling, wedge sliding (`P2` two-plane vs `P1` one-plane), and direct (`Zones 1–2`) vs oblique (`Zone 3`) toppling.
+- Note that direct-toppling base-plane pole zones are reported separately pending a positive-case DIPS fixture.

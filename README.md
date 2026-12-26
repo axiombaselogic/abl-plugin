@@ -28,6 +28,7 @@ AxiomBaseLogic runs engineering calculations on the server. Check each app’s s
 | **Q-System** | `q-system` | NGI 2025 classification, preliminary support, intervals and source compatibility. | [app.axiombaselogic.com](https://app.axiombaselogic.com) |
 | **Q(TBM)** | `q-tbm` | Directional quality, machine inputs and research rate comparisons. | [app.axiombaselogic.com](https://app.axiombaselogic.com) |
 | **Hoek–Brown** | `hoek-brown` | Generalized Hoek–Brown rock mass strength criterion, equivalent Mohr–Coulomb parameters (`c'`, `φ'`), rock mass deformation modulus, and tunnel/slope failure envelopes. | [app.axiombaselogic.com](https://app.axiombaselogic.com) |
+| **Rock Kinematic Analysis** | `rock-kinematic-analysis` | Lower-hemisphere stereonet kinematic analysis for planar sliding (±Lp and no-limits), flexural toppling, wedge sliding (P2 two-plane / P1 one-plane), and direct/oblique toppling with spherical Fisher pole density. | [app.axiombaselogic.com](https://app.axiombaselogic.com) |
 | **Mark It Up** | `mark-it-up` | Document and coordinate-aligned borehole log PDF extraction (`mode: "borehole"`) producing structured column tracks (`borehole_tracks.json`) for deterministic `.ax` generation. | [app.axiombaselogic.com](https://app.axiombaselogic.com) |
 
 ---
@@ -53,7 +54,7 @@ https://app.axiombaselogic.com/mcp
   ```
 - **Cursor / VS Code Copilot / Antigravity / Grok:** Add remote Streamable HTTP server `https://app.axiombaselogic.com/mcp` (or use the one-click Cursor / VS Code links on [axiombaselogic.com](https://axiombaselogic.com)).
 
-Best for inline tabular engineering calculations (`q-system`, `q-tbm`, `hoek-brown`, `shallow-foundation`, `liquefaction-analysis`, `plotter`), `.ax` validation, and files stored in your company's cloud **AxiomBaseLogic Projects**.
+Best for inline tabular engineering calculations (`q-system`, `q-tbm`, `hoek-brown`, `rock-kinematic-analysis`, `shallow-foundation`, `liquefaction-analysis`, `plotter`), `.ax` validation, and files stored in your company's cloud **AxiomBaseLogic Projects**.
 
 ---
 
@@ -97,7 +98,7 @@ The launcher automatically downloads and SHA-256-verifies the `abl` binary on fi
 | `list_projects` | Read-only | List saved AxiomBaseLogic cloud Projects belonging to your company. |
 | `list_project_files` | Read-only | List items and uploaded files in a specific AxiomBaseLogic Project. |
 | `validate_ax` | Read-only | Validate one or more `.ax` borehole files (monotonic depths, EPSG CRS safety, cross-file schema consistency) before running Borehole EDA. |
-| `run_table_app` | Compute | Execute tabular or plotting apps (`q-system`, `q-tbm`, `hoek-brown`, `shallow-foundation`, `liquefaction-analysis`, `plotter`) on JSON or CSV inputs. |
+| `run_table_app` | Compute | Execute tabular or plotting apps (`q-system`, `q-tbm`, `hoek-brown`, `rock-kinematic-analysis`, `shallow-foundation`, `liquefaction-analysis`, `plotter`) on JSON or CSV inputs. |
 | `run_file_app` | Compute | Execute file-processing apps (`borehole-eda`, `mark-it-up`, `ags-parser`, `cpt-processor`, `data-mapper`) on Project files and/or inline files. |
 | `login` *(local `abl` only)* | Auth | Open browser OAuth login to authenticate the local CLI without leaving the agent session. |
 
@@ -122,6 +123,14 @@ Use `list_apps` to confirm access and `get_app_schema` to check units and fields
 ```
 
 For batches, add one object per case with a unique `case_id`. Check failed rows and the validation table before reporting results. Include the method, units and warnings. All three Q(TBM) methods require calibration against observed project data before using rates for planning.
+
+### Rock Kinematic Analysis
+
+Evaluate lower-hemisphere planar sliding, flexural toppling, wedge sliding (P2 two-plane vs P1 one-plane), and direct/oblique toppling on discontinuity dip/dip-direction measurements. Kinematic analysis evaluates geometric feasibility only and does not compute a limit-equilibrium Factor of Safety (FoS).
+
+```json
+{"app":"rock-kinematic-analysis","payload":{"cases":[{"case_id":"SLOPE-A","slope_dip":70,"slope_dip_direction":0,"friction_angle":30,"planar_lateral_limit":20,"toppling_lateral_limit":20,"projection":"equal_angle","discontinuities":[{"plane_id":"D-01","dip":48,"dip_direction":5,"set_id":"J1"},{"plane_id":"D-02","dip":76,"dip_direction":182,"set_id":"J2"}]}]}}
+```
 
 ### 1. Generalized Hoek–Brown Rock Mass Calculation
 
