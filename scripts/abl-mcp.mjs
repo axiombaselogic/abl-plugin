@@ -53,25 +53,47 @@ function findExistingBinary(ext) {
   return null;
 }
 
-function fetchBuffer(url, redirects = 5) {
+const MAX_DOWNLOAD_BYTES = 50 * 1024 * 1024;
+
+function fetchBuffer(rawUrl, redirects = 5) {
   return new Promise((resolve, reject) => {
-    const req = https.get(url, { headers: { 'User-Agent': 'abl-mcp-launcher/0.9.1' } }, (res) => {
+    let parsed;
+    try {
+      parsed = new URL(rawUrl);
+    } catch {
+      reject(new Error(`Invalid download URL: ${rawUrl}`));
+      return;
+    }
+    if (parsed.protocol !== 'https:') {
+      reject(new Error(`Refusing non-HTTPS download URL: ${rawUrl}`));
+      return;
+    }
+    const req = https.get(parsed, { headers: { 'User-Agent': 'abl-mcp-launcher/0.9.1' } }, (res) => {
       if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location && redirects > 0) {
+        const nextUrl = new URL(res.headers.location, parsed).toString();
         res.resume();
-        resolve(fetchBuffer(res.headers.location, redirects - 1));
+        resolve(fetchBuffer(nextUrl, redirects - 1));
         return;
       }
       if (res.statusCode !== 200) {
         res.resume();
-        reject(new Error(`GET ${url} returned HTTP ${res.statusCode}`));
+        reject(new Error(`GET ${rawUrl} returned HTTP ${res.statusCode}`));
         return;
       }
       const chunks = [];
-      res.on('data', (c) => chunks.push(c));
+      let total = 0;
+      res.on('data', (c) => {
+        total += c.length;
+        if (total > MAX_DOWNLOAD_BYTES) {
+          req.destroy(new Error(`Download exceeded ${MAX_DOWNLOAD_BYTES} byte limit`));
+          return;
+        }
+        chunks.push(c);
+      });
       res.on('end', () => resolve(Buffer.concat(chunks)));
     });
     req.on('error', reject);
-    req.setTimeout(60_000, () => req.destroy(new Error(`Timed out downloading ${url}`)));
+    req.setTimeout(60_000, () => req.destroy(new Error(`Timed out downloading ${rawUrl}`)));
   });
 }
 
@@ -103,9 +125,14 @@ async function ensureBinary() {
   const dir = installDir();
   fs.mkdirSync(dir, { recursive: true });
   const target = path.join(dir, `abl${ext}`);
-  const tmp = `${target}.tmp-${process.pid}`;
-  fs.writeFileSync(tmp, binBuf, { mode: 0o755 });
-  fs.renameSync(tmp, target);
+  const stageDir = fs.mkdtempSync(path.join(dir, '.abl-stage-'));
+  const tmp = path.join(stageDir, `abl${ext}`);
+  try {
+    fs.writeFileSync(tmp, binBuf, { mode: 0o755 });
+    fs.renameSync(tmp, target);
+  } finally {
+    fs.rmSync(stageDir, { recursive: true, force: true });
+  }
   if (process.platform !== 'win32') {
     fs.chmodSync(target, 0o755);
   }
